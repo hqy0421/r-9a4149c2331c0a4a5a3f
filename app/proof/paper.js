@@ -24,11 +24,11 @@ export function fitPaper(paper, settings) {
 }
 
 export function proofGroups(sheet, settings) {
-  const primary = settings.dock ? "side" : "drawing";
   const notes = new Map();
   for (const group of sheet.groups) notes.set(group.id, []);
   for (const station of sheet.stations) {
-    notes.get(primary).push({
+    const archive = notes.get(station.region) ?? notes.get(sheet.groups[0].id);
+    archive.push({
       code: station.station,
       name: station.title,
       brief: station.summary

@@ -53,8 +53,12 @@ export class Bench {
   }
 
   locateNote() {
-    const detail = this.main.plate?.note.element;
+    const plate = this.main.plate;
+    const detail = plate?.note.element;
     detail?.focus({ preventScroll: true });
+    if (!plate) return;
+    const selected = plate.annotations.index.querySelector("[aria-pressed='true']");
+    selected?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
   get stageHost() {

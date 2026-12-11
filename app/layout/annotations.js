@@ -1,7 +1,7 @@
 import { button, node, setText, text } from "../core/dom.js";
 
-function stationButton(station) {
-  const item = button("", "station", "station-button");
+export function stationButton(station, extraClass = "station-button") {
+  const item = button("", "station", `station ${extraClass}`);
   item.dataset.station = station.id;
   item.append(
     text("span", station.station, "station-reference"),
@@ -20,7 +20,7 @@ function wideCue() {
 
 export function createAnnotations(sheet) {
   const index = node("div", { class: "station-list", "aria-label": "注记索引" },
-    sheet.stations.map(stationButton));
+    sheet.stations.map(station => stationButton(station)));
   const heading = text("h4", "标注带", "annotation-title");
   const band = node("section", { class: "annotation-band", "data-region": "annotations" }, [
     node("div", { class: "annotation-heading" }, [heading, wideCue(), tightCue()]),
@@ -32,8 +32,22 @@ export function createAnnotations(sheet) {
   return { band, index };
 }
 
+export function createLeader(sheet) {
+  const primaryStations = sheet.stations.filter(station => station.region === "drawing");
+  const list = node("div", { class: "station-list leader-list", "aria-label": "主断面引线入口" },
+    primaryStations.map(station => stationButton(station, "leader-button")));
+  const rail = node("section", { class: "leader-rail", "data-leader": "primary" }, [
+    node("div", { class: "leader-heading" }, [
+      text("h4", "主断面引线", "annotation-title"),
+      text("span", "标注停靠侧图时仍可在此定位主断面站号", "leader-hint")
+    ]),
+    list
+  ]);
+  return { rail, list };
+}
+
 export function createNoteDetail() {
-  const title = text("h4", "注记正文");
+  const title = text("h4", "注记正文", "note-title");
   const summary = text("p", "未选注记", "note-summary");
   const detail = text("p", "", "note-detail-body");
   const element = node("section", {
@@ -47,6 +61,9 @@ export function createNoteDetail() {
 
 export function showStation(map, station) {
   for (const item of map.annotations.index.querySelectorAll("button")) {
+    item.setAttribute("aria-pressed", String(item.dataset.station === station?.id));
+  }
+  for (const item of map.leader.list.querySelectorAll("button")) {
     item.setAttribute("aria-pressed", String(item.dataset.station === station?.id));
   }
   setText(map.note.title, station ? `${station.station} ${station.title}` : "注记正文");

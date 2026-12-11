@@ -2,7 +2,7 @@ import { normalise } from "../core/numbers.js";
 import { findSheet } from "./catalog.js";
 
 export const rangeFields = {
-  width: { label: "外框宽", min: 440, max: 1120, step: 1, initial: 940, unit: "px" },
+  width: { label: "外框宽", min: 440, max: 1120, step: 1, initial: 755, unit: "px" },
   drawing: { label: "内图框宽", min: 160, max: 740, step: 1, initial: 510, unit: "px" },
   annotation: { label: "标注带高", min: 84, max: 220, step: 1, initial: 160, unit: "px" },
   zoom: { label: "视图缩放", min: 75, max: 140, step: 5, initial: 100, unit: "%" }

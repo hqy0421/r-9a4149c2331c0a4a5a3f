@@ -1,7 +1,7 @@
 import { node, setText, text } from "../core/dom.js";
 import { findStation } from "../model/catalog.js";
 import { regionLabels } from "../model/settings.js";
-import { createAnnotations, createNoteDetail, showStation } from "./annotations.js";
+import { createAnnotations, createLeader, createNoteDetail, showStation } from "./annotations.js";
 import { createPlot } from "./plot.js";
 
 function heading(kicker, title, detail) {
@@ -27,14 +27,16 @@ function legend(sheet) {
   ]);
 }
 
-function createPrimary(sheet, annotations, note) {
+function createPrimary(sheet, annotations, note, leader) {
   const chart = node("div", { class: "drawing-chart" }, [createPlot(sheet)]);
   const drawing = node("section", { class: "drawing-frame", "data-region": "drawing" }, [
     heading("断面 01", sheet.groups[0].name, sheet.groups[0].size),
     chart
   ]);
   const holder = node("div", { class: "annotation-slot primary-slot" }, [annotations.band, note.element]);
-  const primary = node("div", { class: "primary-plate", "data-region": "primary" }, [drawing, holder]);
+  const primary = node("div", { class: "primary-plate", "data-region": "primary" }, [
+    drawing, leader.rail, holder
+  ]);
   return { primary, drawing, chart, holder };
 }
 
@@ -55,8 +57,9 @@ function createSide(sheet) {
 
 export function createPlate(sheet, instance) {
   const annotations = createAnnotations(sheet);
+  const leader = createLeader(sheet);
   const note = createNoteDetail();
-  const main = createPrimary(sheet, annotations, note);
+  const main = createPrimary(sheet, annotations, note, leader);
   const companion = createSide(sheet);
   const caption = text("span", "", "plate-caption");
   const columns = node("div", { class: "plate-columns" }, [main.primary, companion.side]);
@@ -70,7 +73,7 @@ export function createPlate(sheet, instance) {
     ]),
     columns
   ]);
-  return { frame, main, companion, annotations, note, caption, columns };
+  return { frame, main, companion, annotations, leader, note, caption, columns };
 }
 
 export function updatePlate(plate, sheet, settings, selected, noteId) {

@@ -234,6 +234,40 @@
   margin-top: 8px;
 }
 
+.leader-rail {
+  background: #f4f8f2;
+  border: 1px dashed #7fa392;
+  display: none;
+  gap: .4rem;
+  margin-top: 8px;
+  padding: 6px;
+}
+
+.survey-frame[data-dock="side"] .leader-rail {
+  display: grid;
+}
+
+.leader-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .55rem;
+  justify-content: space-between;
+}
+
+.leader-hint {
+  color: var(--muted);
+  font-size: .68rem;
+}
+
+.leader-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.leader-button .station-title {
+  white-space: normal;
+}
+
 .annotation-band {
   background: #f9fbf4;
   border: 1px solid #adbc9c;

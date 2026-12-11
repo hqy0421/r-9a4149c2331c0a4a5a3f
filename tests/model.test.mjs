@@ -64,7 +64,22 @@ test("paper dimensions are independent of requested workspace width", () => {
   assert.equal(result.width, 128);
   assert.equal(result.height, 190);
   assert.equal(result.ratio, 96.8);
-  assert.equal(proofGroups(findSheet("channel"), settings)[0].notes.length, 6);
+  const groups = proofGroups(findSheet("channel"), settings);
+  assert.deepEqual(groups.map(group => group.notes.map(note => note.code)),
+    [["K0+020", "K0+042", "K0+088", "K0+129"], ["K0+064", "K0+106"]]);
+});
+
+test("proof notes stay archived under their original section when the band docks to the side", () => {
+  const sheet = findSheet("channel");
+  const undocked = proofGroups(sheet, { ...defaultSettings(), dock: false });
+  const docked = proofGroups(sheet, { ...defaultSettings(), dock: true });
+  const codes = groups => groups.map(group => group.notes.map(note => note.code));
+  assert.deepEqual(codes(undocked), codes(docked));
+  assert.deepEqual(codes(docked),
+    [["K0+020", "K0+042", "K0+088", "K0+129"], ["K0+064", "K0+106"]]);
+  const terrace = proofGroups(findSheet("terrace"), { ...defaultSettings(), dock: true });
+  assert.deepEqual(codes(terrace),
+    [["K1+018", "K1+049", "K1+104", "K1+131"], ["K1+037", "K1+083"]]);
 });
 
 test("physical intersection is non-negative and box size changes keep their identity", () => {
